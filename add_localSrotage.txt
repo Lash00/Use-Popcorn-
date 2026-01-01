@@ -12,3 +12,8 @@ then u need to set the data if exists to the init render
   );
 
 so if there an data in the localStorage then it will call in the frist render else the init value for the watched movies will be []
+
+
+note that :
+the data u store in the localStorage only avalible for the domain of this page only .
+ 

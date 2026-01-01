@@ -5,6 +5,7 @@ import MovieTile from "./components/MovieTile";
 import Details from "./components/details";
 import Lottie from "lottie-react";
 import animationData from "./assets/Loading Animation.json";
+import Ballpit from "./components/Ballpit";
 const Key = "ea5a53de";
 
 function App() {
@@ -158,7 +159,26 @@ function App() {
         setQuery={setQuery}
       />
       <Main>
-        <div className="row w-100">
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            zIndex: 0,
+            pointerEvents: "none",
+          }}
+        >
+          <Ballpit
+            count={200}
+            gravity={0.7}
+            friction={0.8}
+            wallBounce={0.95}
+            followCursor={true}
+          />
+        </div>
+        <div className="row w-100" style={{ position: "relative", zIndex: 1 }}>
           <div className="col col-xl-6 col-lg-6 col-12">
             <MoviesContainer>
               {query === "" && (
@@ -238,6 +258,9 @@ function App() {
               )}
             </MoviesContainer>
           </div>
+          {/* //Component inspired by Kevin Levron:
+          //https://x.com/soju22/status/1858925191671271801 import Ballpit from
+          './Ballpit;' */}
         </div>
       </Main>
     </>
