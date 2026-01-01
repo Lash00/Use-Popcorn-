@@ -1,0 +1,42 @@
+to clean up the side effect of fetching data we will use the :
+native browser API.
+which is abort controller 
+وحدة التجكم في الالغاء 
+
+then we will use that abort controller in our cleanup function
+
+frist step :
+create an abort controller
+**
+const controller =new AbortController(); ==> this is actualy browser api 
+
+second step :
+
+then conect the abort controller with the fetch function 
+we well pass second argument to the fetch --> obj with an signale properety and the value will be the controller.signal
+  const res = await fetch(
+          `http://www.omdbapi.com/?apikey=${Key}&s=${query}`,{signal:controller.signal}
+        );
+
+
+thereed step :
+
+we need to make the cleanup function :
+
+    return function () {
+      controller.abort();
+    };
+
+
+    الدنيا لحد هنا هتشتغل تمام و كل مره هيحصل للكومبونينت ريريندير هيلغي الريكويست القديم و يبعت الجديد فقط وده المطلوب 
+    بس الداتا مش هتظهر لي ؟
+    لان الابورت هيبعت ايرور علي الريكويستس دي و هتطلع في الكاتش و بتالي مش هيظهر الداتا 
+    
+    طب ازاي امنع ده .؟
+
+     catch (e) {
+        if (e.name !== "AbortError") setErr(e.message);
+      }
+
+
+      

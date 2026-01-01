@@ -1,0 +1,89 @@
+how to handel error wile featch the data : 
+************************
+1- if the user lose the internet conection while featch the data  
+2- if the move the user want doesnt exisist 
+let [query, setQuery] = useState("interstellar");
+  let [loaded, setLoaded] = useState(false);
+  // const moviesList = [
+  //   {
+  //     id: `${Math.random()}`,
+  //     title: "Moana",
+  //     year: "2015",
+  //     runTime: 148,
+  //     movieRating: 8.5,
+  //     poster:
+  //       "https://tse4.mm.bing.net/th/id/OIP.5DXSv-agTpwZk0YXIqVfSQHaLH?rs=1&pid=ImgDetMain&o=7&rm=3",
+  //   },
+  //   {
+  //     id: `${Math.random()}`,
+  //     title: "Broken Bonds",
+  //     year: "2019",
+  //     runTime: 125,
+  //     movieRating: 7.5,
+  //     poster:
+  //       "https://th.bing.com/th/id/OIP.tVmEYaUkfTCL2ftcNQY2cQHaHa?o=7&cb=ucfimgc2rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
+  //   },
+  //   {
+  //     id: `${Math.random()}`,
+  //     title: "The Punicher",
+  //     year: "205",
+  //     runTime: 250,
+  //     movieRating: 10.0,
+  //     poster:
+  //       "https://th.bing.com/th/id/R.aa91b7528695dcaecb586640e9eab0da?rik=0A2EGYuAk%2fbjTQ&pid=ImgRaw&r=0",
+  //   },
+  //   {
+  //     id: `${Math.random()}`,
+  //     title: "John Wick",
+  //     year: "2020",
+  //     runTime: 200,
+  //     movieRating: 9.2,
+  //     poster:
+  //       "https://tse3.mm.bing.net/th/id/OIP.hTGu5A2HlHCkU4JyfNa1dgHaLH?cb=ucfimgc2&rs=1&pid=ImgDetMain&o=7&rm=3",
+  //   },
+  // ];
+  // const moviesWhatshedList = [
+  //   {
+  //     id: `${Math.random()}`,
+  //     title: "The Punicher",
+  //     year: "205",
+  //     runTime: 250,
+  //     movieRating: 10.0,
+  //     userRating: 10,
+  //     poster:
+  //       "https://th.bing.com/th/id/R.aa91b7528695dcaecb586640e9eab0da?rik=0A2EGYuAk%2fbjTQ&pid=ImgRaw&r=0",
+  //   },
+  //   {
+  //     id: `${Math.random()}`,
+  //     title: "John Wick",
+  //     year: "2020",
+  //     runTime: 200,
+  //     movieRating: 9.2,
+  //     userRating: 9,
+  //     poster:
+  //       "https://tse3.mm.bing.net/th/id/OIP.hTGu5A2HlHCkU4JyfNa1dgHaLH?cb=ucfimgc2&rs=1&pid=ImgDetMain&o=7&rm=3",
+  //   },
+  // ];
+  let [err, setErr] = useState("");
+  useEffect(() => {
+    async function featch(Key) {
+      try {
+        const res = await fetch(
+          `http://www.omdbapi.com/?apikey=${Key}&s=${query}`
+        );
+        if (!res.ok) {
+          throw new Error("Please need an internet Connection");
+        }
+        const data = await res.json();
+        console.log(data);
+        if (data.Response === "False") {
+          throw new Error(data.Error);
+        }
+        setMoveList(data.Search);
+        setLoaded(true);
+      } catch (e) {
+        setErr(e.message);
+      }
+    }
+    featch(Key);
+  }, []);

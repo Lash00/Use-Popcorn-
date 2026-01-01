@@ -1,0 +1,107 @@
+// Split components //
+
+to split components frist --> look at the components size 
+we can classify each components based on the size 
+
+if the component take many number of ptops like 10 or 15 then 
+we should to split it into multiple components 
+
+الهدف نعمل كومبونينتس بتوازن بطريقه صحيحه بن كمبونينت كبيره و صغيره 
+
+--logical seperation 
+--make it reuseable 
+--make it single responsablity
+--person coding style
+*******************************************
+when u create an big component and in doupt about what should to include 
+start with relative big component not with huge component then split that big component
+into small component as it become nesseccary 
+
+then when it will be come necessary?
+--logical seperation 
+--make it reuseable 
+--make it single responsablity
+--person coding style
+
+does the component contain some pace of code that dont belong together?
+**then its good idea to create new component
+
+is it possible to reuse part of the component ?
+do u want reuse it or need to reuse it ? 
+***then make an new component
+
+if the component do many deferent things ? or take many props ?
+if the code include many paces of state ? is the jsx is being complex ?
+
+***then make an new component
+
+
+&&&&  notes :
+
+create new component mean create new abestraction 
+الابستراكشن لي ثمنه ... لما يكون في ابيستراكشن كتير هيكون محتاج طاقه عقله اكبر عشان تفهم 
+و تفكر في الكمبونينت المختلفه
+
+لازم تسمي الكمبوننت ب هي بتعمل اي او هي بتعرض اي ... متخفش من استخدام اسماء طويله 
+
+never ever declare an new component into another component
+
+locate the related component in the same file .. dont sperate it earlly 
+
+the smaller component are the more reuseable they will be 
+
+******************************************************************
+deferent component categoties ......
+
+1- stateless /presentaion ==> dont have state just display data
+
+2-statefull ==> have state can still be reuseable 
+
+3-structual component  ==> as pages layout or screen of the app
+result from compainig many small component together  (result of the composition )
+can be large and not reuseable ( but the dont have to )  some times small too 
+provide some sort to the application 
+
+*********************************************************************
+************************************prop Drilling
+ بص دي معناها اني ابعتت البروبس من اكتر من حاجه عشانن يوصل في الاخر و يستخدم في كزمبوننت بعيد
+ مثلا :
+ lets say we have an a-b-c-d-e components 
+ we need the e to use the props and we need to left up the state to a 
+ the props bass from a -> b -> c -> d -> the n finally e
+
+ المشكله الي هتحصل هيقبي في برور كتير مش مستخدمه و كما الموضوع هيبقي كومبليكس لو 
+ عندك نيستيد كومبونينت كتير 
+
+1-one possible solution : 
+components composition --> is the tequenc of compaining deffirint components using 
+the children props 
+
+
+u can do it by using the children props or the elemnt props were u can 
+send an component to another as a prop (note => this way using in the react routes )
+
+u can pass one thing or multiple things using fragment <> components </>
+
+**********************************************************
+props as a components API :
+
+u had never init the state in the prop to stay sync with that passed in the prop !!!! important 
+
+in other way :
+
+if u want the state value to update in case that the prop value is also updated 
+
+but !!! u can do it if u will use the prop data just as an seed data only as init state 
+and u dont care wether this value changed somewhere else in the app out side this component
+**********************************************************
+propps type checking 
+**********************************************************
+1- import the PropTypes opject from the prop-type pacage 
+2- then ==> componentName.propTypes = {
+propName1 : PropTypes.Number,
+// if u need to make it as requier use 
+propName2 : PropTypes.String.isRequer,
+propName3 : PropTypes.func,
+
+}

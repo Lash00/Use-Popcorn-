@@ -1,0 +1,58 @@
+cleanup function :
+its an a function thar will executed after unmount the component from the effect .
+
+its executed in the rerender befor the next effect is executed again 
+
+1- function we can return from the effect 
+2- run in to occasions  (مناسبتين)
+--- frist in order befor the eq executed again to clean up the results from the previos side effect
+--- second in order after the component unmounted to give us the opportunity to res the side effect that we created 
+
+
+when we need it ?
+
+necessary whenever the side effect keeps happening after the component has been re-render or unmounted 
+
+مثلا لو بتعمل اتش تي تي بي ريكويست و لسه مخلصش و حصل ريريندر للكومبونينت هيحصل انه هيبعت ريكويست تاني جديد 
+و ده ممكن يؤدي لبج اسمها 
+(  raise condition )
+
+ف الصح انك تكنسل الريكويست لو حصل ريريندر او انمونت 
+
+*****************************
+one more inmportant rule about the effects :
+
+that each effect should only do one Thing 
+
+  useEffect(
+    function title() {
+      if (move.Title) document.title = `MOVE : ${move.Title}`;
+      else return;
+
+//clean up function 
+      return function () {
+        document.title = `Use Popcorn 🍿`;
+        console.log(`clean up for the move : ${move.Title}`)
+      };
+    },
+    [move]
+  );
+
+بص بقي يا معلم الكونسول دي هيتطبع فيها اسم الفلم 
+طب ازاي ؟ 
+مش المفروض الكلين اب بتشتغل بعد ميجصل ان امونت للكمبونينت ؟
+ايوه 
+طب ازاي لسه فاكر الاسم ؟
+
+ده بسبب كونسبت مهم اوي في الجافا اسكربت اسمه 
+Closure :
+in js it means that the function will alyawse remember all the variables 
+that were present at the time and the place data function was created 
+
+فهنا الكلين اب دي حصلها كرييت في الوقت الي حصل فيه امونت للكمبونينت فبلتالي في الوقت الي اتعرف فيه التايتل فبتالي هتفتكر المتغير ده
+becouse the function was closed over the title variables 
+
+
+
+note :
+cleanup executed between re-renders after each re-render 

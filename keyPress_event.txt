@@ -1,0 +1,45 @@
+لو عوزين اليوزر مثلا بدل ميضغط علي زرار الرجوع الي احنا عملينه يرجع عن طريق زرار من الكيبورد .. فعشان نعمل كدا 
+محتاجين نسمع الايفينت ده جلوبالي 
+*****
+ الدكيومينت كلها an event listener to the entier document ارفاق to react to a key press event in the app --> attaching 
+
+و ده هيكون سايد افيكت لاننا هنلمس الدوم مباشرتا ********
+فلاحظ انك لو هتضيف ايفينت او هتلمس الدوم مباشرتا و تعمل مينوبيوليت ... يبقي محتاج يوز افيكت 
+لان ده هيبقي سايد افيكت 
+
+useEffect called as escape hatch -> an way of escaping having to write all the code using the react way 
+
+  useEffect(() => {
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Escape") {
+        handelChoosedFilem();
+        console.log("Closed By Key");
+      }
+    });
+  }, [handelChoosedFilem]);
+
+
+
+انا هنا حطتها في الديتيلد فبلتالي كل ميحصل للديتيلد كومبونينت ماونت هيتعمل ايفينت جديد و يتربط بلدوم
+
+و ده في التبيقات الكبيره هيسببلي ميموري بروبليم 
+فبتالي محتاج اعمل كلين اب فنكشن 
+
+
+
+  useEffect(() => {
+    const keyPress = (e) => {
+      if (e.code === "Escape") {
+        handelChoosedFilem();
+        console.log("Closed By Key");
+      }
+    };
+    document.addEventListener("keydown", keyPress);
+    return function () {
+      document.removeEventListener("keydown", keyPress);
+    };
+  }, [handelChoosedFilem]);
+
+
+في الريموف ببعت اسم الفنكشن و الفنكشن هما هما 
+من الاخر بتغير بس بدل ادد يبقي ريموف 

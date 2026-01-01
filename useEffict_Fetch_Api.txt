@@ -1,0 +1,106 @@
+not from viedios section : ( 12 )
+
+The life cicly of the component : 
+mount - rerender - unmount
+
+phase one : init render / mounted 
+-- component inistance is render for the frist time 
+-- fresh state and props are created
+
+compomint will render when : 
+  1- state changed
+  2- props recive changed
+  3- parent render
+  4- context changed
+
+
+re-render is an opcional ***
+
+
+unmounted --> where the component die (distroy and remove ) --> and its state and props 
+***********************************************
+how not fetch data in react : 
+note --> u should never update state in the render logic 
+
+use this way in the app component 
+
+ fetch(`http://www.omdbapi.com/?apikey=${Key}&i=tt1285016`)
+    .then((res) => res.json())
+    .then((data) => console.log(data));
+
+
+make an side effect in the component couse its clearly an  interaction with the outside world and its not allow in the  render logic  
+
+
+note: 
+code in the top level of the component and called when the component  frist mounted called an render loginc 
+
+when we log some thin to the console here we will not have an side effect 
+
+but :
+
+what will happin if we hade some stete rather than the console.log(data )?
+
+المشكله الي هتحصل هنا ان الفتش هتشتغل و هتجيب داتا ف الداتا هتتحط في السيت استيت ف الاستيت هتتحدث ف هيحصل ري ريندير للكومبونينت ف بلتالي هنادي تاني علي الفيتش 
+الي هتجيب الداتا و تحطها في الاستيت فتتحدث الاستيت و يحصل ريريندير 
+الي مالانهايه و ده خاطئ جدا 
+
+الحل عشان اتجنب ده استخدم ال useEffect 
+
+the idea of the useEffect is give us an save place to write side effect like this one setMovie(data.Search)
+
+the side effect with the react useEffect will only excuited after the cirtain render
+like : only write after the initial render 
+
+::
+useEffect not store into any variable but u bass a function into it
+   -- and it contain  the code that we wont to run as an side effect
+   --the second argument is called dependency array for now u can pass an [] 
+   []==> mean that the effect we just specified here will only run on mount (when the component renders for the frist time )
+
+
+  useEffect(() => {
+    fetch(`http://www.omdbapi.com/?apikey=${Key}&s=interstellar`)
+      .then((res) => res.json())
+      .then((data) => setMoveList(data.Search));
+  }, []);
+
+
+  in the larger project we will use some external liberary to fetch the data 
+
+
+
+  note :
+  the side effect that we want to rigester => that we want the code not to run as the component render but after 
+  it has been painted into the screen
+
+***************************************************************
+what does really the effect and how it deferent from the event handeller ?
+*********
+side effect : is any interact between the component and the world outside that compoment
+**some code that make some thing useful happend  --
+should not happend diring render the compoment (should not be in the render loginc )
+
+se can imlement in in two places :
+1- inside the useEffect 
+2- inside event handeller (when we need some code will excuited automaticly when the compoment render (called an effect) )
+
+note : 
+the exact moment at whech the useEffect well be excuited actually depends on the ( dependency array )
+
+there an three part that any effect can have : 
+1- dependency array 
+2- code 
+3- clean function ==> called befor the compoment rerender or unmounted 
+
+when try understand the effect dont think about the life cicly but think about the sync
+
+*** the real reson why effect exist not to run the code  at deferent point in the life cicly 
+but to keep the compoment sync with some external systems 
+
+*** the handeller function we use it to react to an cirtain event that happend in the user interface 
+event handeller --> are always the preferd way of createing side effect 
+
+
+note:: in react 18 react strict called the react effect mode twice but only in the development 
+******************************************

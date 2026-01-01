@@ -1,0 +1,14 @@
+frist u need to stor the data in the localstorage 
+  
+  useEffect(() => {
+    const whatchedMoves = JSON.stringify(moviesWhatshedList);
+    window.localStorage.setItem("whatchedMoves", whatchedMoves);
+  }, [moviesWhatshedList]);
+
+then u need to set the data if exists to the init render 
+
+  let [moviesWhatshedList, setMoviesWhatshedList] = useState(
+    JSON.parse(localStorage.getItem("whatchedMoves")) ?? []
+  );
+
+so if there an data in the localStorage then it will call in the frist render else the init value for the watched movies will be []

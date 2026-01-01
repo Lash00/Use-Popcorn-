@@ -1,0 +1,59 @@
+vid 148 :
+
+by defult effects run after each render , we can prevent that by using the dependency array .
+without this array react doesnt now when we should run this effect 
+
+but when we spicefy the dependency array the effect will run each time one of the dependencies  changes it will run again . !!!!!!!!
+
+**** dependencies is --> the state variable and props that we use inside the effect 
+**** and the rule is --> each state variable and props that we use inside the effect ( MUST ) be include inside the dependency array
+
+الافيكت فنكشن بتكون معتمده علي الديبيندينسيس دي فعشان كدا لازم نقول لرياكت عليها 
+و لو معرفناش رياكت عنهم ف لو المتغيرات دي اتغيرت رياكت مش هتعرف انهم اتغيروا
+فمش هيقدر يعمل ري اكسكيوت للكود
+
+فبتالي ده يؤدي ل بج اسمها 
+stale closure 
+
+**********************************
+useEffect is like an event listener that is listening for one dependency to chang then it will execute again 
+like the regular event listener but for effect .
+ 
+dont forget that the react keeps the compoment in sync with some out systems that lives in the out of our react code 
+
+the useEffect truly is an synchroization mechanism to sync the state withthe app **********
+
+لما بيحصل اشتينج للاستيت او البروب هيحصل ري اكسكيوت للافيكت و بتالي هيحصل ريريندر 
+ف بلتالي ال الافيكت و الكومبونينت لايف سيكل مرتبطين ببعض بعمق 
+
+note :
+     we can use the dependency array to run effect when the compoment render or re-render .
+
+
+there deferent way to init the dependencies array : 
+  كدا الكمبونينت سينكرونس مع اكس و واي و زد و هينفذ الفنكشن تاني في حالت تغير اي قيمه من التلاته دول --
+    1- useEffect(function,[x,y,z]) 
+كدا الافيكت مش سنكرونس مع اي استيت او بروب و بتالي هترن ساعت المونت للكمبوننت بس   --  
+    2- useEffect(function,[]) 
+    كدا هيحصل رن للافكت في كل مره يحصل فيها ريندير 
+    3-useEffect(function) 
+
+
+
+ازيا بيحصل رن للافيكت؟؟
+
+1-mount (init render)
+2-commit the compoment into the dom 
+3-browser paint the compoment into the screen 
+4-then the effect will be execute 
+
+so--> the effect is run asyncly after the render have already paint in the screen 
+
+the reson is --> effect may contain long ranning prossess such as featch data 
+
+فبلتالي لو رياكت حاولت ترن الافيكت قبل الرسم علي الشاشه هيحصل بلوك للبروسيس كلها و اليوزيرس هيشوفوا نسخه قديمه من لاكمبونينت لفتره طويله 
+-- if an effect set state then the second aditional render will be requierd to display the ui correctly 
+
+
+note: 
+     there an lauout effect run befor the browser paint on the screen
