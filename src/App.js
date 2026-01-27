@@ -10,9 +10,9 @@ const Key = "ea5a53de";
 
 function App() {
   let [moviesList, setMoveList] = useState([]);
-  let [moviesWhatshedList, setMoviesWhatshedList] = useState(
-    JSON.parse(localStorage.getItem("whatchedMoves")) ?? []
-  );
+  let [moviesWhatshedList, setMoviesWhatshedList] = useState(() => {
+    return JSON.parse(localStorage.getItem("whatchedMoves"));
+  });
   let [query, setQuery] = useState("");
   let [loaded, setLoaded] = useState(false);
   let [choosedMoveloaded, setChoosedMoveloaded] = useState(false);

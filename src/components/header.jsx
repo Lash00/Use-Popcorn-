@@ -1,4 +1,20 @@
+import { useEffect, useRef } from "react";
 export default function Header({ numOfResult, query, setQuery }) {
+  const inputEl = useRef(null);
+  // const inputEl = useRef(null);
+  useEffect(() => {
+    function Enter(e) {
+      if (document.activeElement === inputEl.current) return;
+      if (e.code === "Enter") {
+        inputEl.current.focus();
+        setQuery("");
+      }
+    }
+    document.addEventListener("keydown", Enter);
+    return function () {
+      document.removeEventListener("keydown", Enter);
+    };
+  }, [setQuery]);
   return (
     <header>
       <nav className="d-flex jus justify-content-between p-3 rounded-3  mt-3 mx-2 text-light flex-wrap">
@@ -14,6 +30,7 @@ export default function Header({ numOfResult, query, setQuery }) {
             placeholder="Search movies . . ."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            ref={inputEl}
           />
         </form>
         <h4 className="w-25 text-end">Found {numOfResult} result</h4>

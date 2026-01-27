@@ -5,15 +5,28 @@ frist u need to stor the data in the localstorage
     window.localStorage.setItem("whatchedMoves", whatchedMoves);
   }, [moviesWhatshedList]);
 
+
 then u need to set the data if exists to the init render 
 
   let [moviesWhatshedList, setMoviesWhatshedList] = useState(
     JSON.parse(localStorage.getItem("whatchedMoves")) ?? []
   );
+note : its rong to do this ==> because react will call this function every render and its not good 
+so u need to pass this into a function in the usestate :
+like this : 
+
+  let [moviesWhatshedList, setMoviesWhatshedList] = useState(() => {
+    return JSON.parse(localStorage.getItem("whatchedMoves"));
+  });
+
+in the rong one we are calling a function _____ in  the true one we are passing a function in 
 
 so if there an data in the localStorage then it will call in the frist render else the init value for the watched movies will be []
 
 
 note that :
 the data u store in the localStorage only avalible for the domain of this page only .
- 
+
+
+so note that : 
+in the useState beside passing a single value u can passing a call back function .

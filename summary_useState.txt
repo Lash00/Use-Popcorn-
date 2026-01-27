@@ -1,0 +1,22 @@
+1-we use the useState to create state then the setter function that resulting from creating state to update the state 
+
+2- we can create state in the simple way using simple value 
+or we can create state based on a call Back function .
+and this proccess called : lazy evaluation 
+
+note : this callBack function only called in the init render of the component ,
+so in the subsequent re-render it will simple ne ignored .
+
+this callBack need to folfil to requermints :
+frist  --> it should be a pure function 
+second --> it should requier no arguments in order to work .
+
+
+************************
+so in the second part of the useState ( updating the state ) :
+
+we can also do it useng a simple way by passing the value directly 
+setBookName("Love");
+
+we can use the callBack function to update state while based on the current state 
+setBookName((book)=>book.name="Love");

@@ -1,0 +1,87 @@
+we ust the useRef hook to create some thing called ref .
+its like a box wchich we can but any data that we want to be preversed between renders .
+***********
+when we use the useRef react give us a object with a mutable property .
+and we can write and any data into this current property and ofcourse read from it .
+
+******************************
+note :property in the useRef is mutable .
+
+what is special about the Refs?
+the are presested(تستمر) across renders
+so they current property value stay the same between multiple renders (just like state )
+
+========
+and this give us two big use cases for Refs  
+
+1-create variables that will stay the same between renders 
+2- selecet and store DOM elements .
+
+******
+note : 
+is are usually for the data that not rendered individual output of the component 
+so usually refs only apper in the event handler or in the effects 
+not in jsx .
+
+(we can use the Refs insede the jsx too , but usually that's not the place for them )
+
+note :
+if u need data that participates in the visual output of the component the this a sing u acullay need state 
+not ref .
+
+
+note :
+on ref u dont read or write .current in render logic (like state )
+otherwise this will create an undresirable side effect
+
+===
+inseted we usually preform this mutations insede a useEffect hooks 
+
+
+============================================
+what the common between the refs and the state?
+
+we can say that refs are like state but with less powers 
+
+in common :
+
+1- they both presisted across renders ==> so the component remember this values even after rendered 
+
+in different :
+
+1- the updating state will case the component to render 
+while updating refs does not  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!  what ??
+
+يعني هنستخدم الاتيت مع الفاليو الي لازم تعمل ريريندير للكمبونينت لما تتغير 
+و هنستخدم الريف مع الفاليو الي محتاجين الكمبونينت يفتكرها اوفير تايم بس مش محتاجين يحصل ريريندير للكمبونينت 
+
+2- state is immutable but state are not .
+
+3- state is updated asynchrounsly ==> that mean we can  not use the new value immediately after updating it 
+while the refs are not updated asynchrounsly ==> so we can read a new property after update it just like any ather regular js object 
+
+*****************************************************************************************************************************
+refs to select DOM elements :
+
+so using refs with DOM elements happien in three steps :
+1-create the ref  ==> use the ref hooks 
+
+and pass in the init value that we want to be in that current property  ==> with DOM elements we usually use the " null " 
+const InputSearch = useRef(null) ; 
+
+
+
+2- then we go to the elements that we want to selecet ==> use the ref prop and then pass in the ref that we just created 
+(then this both well be connected in a declaretive way ) ==> so there is no need to manually do some query selecetion 
+<input type="text" className="search" placeHolder="Search By Movie Name " ref={InputSearch} />
+
+in this step we tell react the ref that will contain this element here is the  ref={InputSearch} 
+
+
+
+3- in the thered step we will use the ref ==> we can use the useEffect hook 
+
+note :
+the ref only add to the element after the DOM have been loaded and therefor we can only access it in effect
+
+because effect only runs after the DOM hase been loaded 
