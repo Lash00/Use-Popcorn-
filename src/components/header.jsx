@@ -1,20 +1,29 @@
-import { useEffect, useRef } from "react";
+// import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useKeyPress } from "./custom/useKey";
 export default function Header({ numOfResult, query, setQuery }) {
   const inputEl = useRef(null);
   // const inputEl = useRef(null);
-  useEffect(() => {
-    function Enter(e) {
-      if (document.activeElement === inputEl.current) return;
-      if (e.code === "Enter") {
-        inputEl.current.focus();
-        setQuery("");
-      }
-    }
-    document.addEventListener("keydown", Enter);
-    return function () {
-      document.removeEventListener("keydown", Enter);
-    };
-  }, [setQuery]);
+  // useEffect(() => {
+  //   function Enter(e) {
+  //     if (document.activeElement === inputEl.current) return;
+  //     if (e.code === "Enter") {
+  //       inputEl.current.focus();
+  //       setQuery("");
+  //     }
+  //   }
+  //   document.addEventListener("keydown", Enter);
+  //   return function () {
+  //     document.removeEventListener("keydown", Enter);
+  //   };
+  // }, [setQuery]);
+  function hadellSearchEnterKey() {
+    if (document.activeElement === inputEl.current) return;
+    inputEl.current.focus();
+    setQuery("");
+  }
+  useKeyPress("Enter", hadellSearchEnterKey);
+
   return (
     <header>
       <nav className="d-flex jus justify-content-between p-3 rounded-3  mt-3 mx-2 text-light flex-wrap">

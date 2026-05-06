@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Stars from "./Stars";
+import { useKeyPress } from "./custom/useKey";
 
 export default function Details({
   move,
@@ -10,19 +11,19 @@ export default function Details({
   let [userRate, setUserRate] = useState();
   let [watched, setWatched] = useState();
   let currentMove = moviesWhatshedList.find((m) => m.imdbID === move.imdbID);
-  useEffect(() => {
-    const keyPress = (e) => {
-      if (e.code === "Escape") {
-        handelChoosedFilem();
-        console.log("Closed By Key");
-      }
-    };
-    document.addEventListener("keydown", keyPress);
-    return function () {
-      document.removeEventListener("keydown", keyPress);
-    };
-  }, [handelChoosedFilem]);
-
+  // useEffect(() => {
+  //   const keyPress = (e) => {
+  //     if (e.code === "Escape") {
+  //       handelChoosedFilem();
+  //       console.log("Closed By Key");
+  //     }
+  //   };
+  //   document.addEventListener("keydown", keyPress);
+  //   return function () {
+  //     document.removeEventListener("keydown", keyPress);
+  //   };
+  // }, [handelChoosedFilem]);
+  useKeyPress("Escape", handelChoosedFilem);
   useEffect(
     function title() {
       if (move.Title) document.title = `MOVE : ${move.Title}`;
@@ -33,11 +34,11 @@ export default function Details({
         console.log(`Clean up with the move : ${move.Title}`);
       };
     },
-    [move]
+    [move],
   );
   useEffect(() => {
     const currentMove = moviesWhatshedList.find(
-      (m) => m.imdbID === move.imdbID
+      (m) => m.imdbID === move.imdbID,
     );
     if (currentMove) {
       setUserRate(currentMove.UserRate);
@@ -50,12 +51,12 @@ export default function Details({
 
   function handellerMovieSeter(whatchedmove) {
     let alreadyExesist = moviesWhatshedList.filter(
-      (move) => move.imdbID === whatchedmove.imdbID
+      (move) => move.imdbID === whatchedmove.imdbID,
     );
     console.log(alreadyExesist);
     if (alreadyExesist.length !== 0) {
       let moves = moviesWhatshedList.filter(
-        (move) => move.imdbID !== whatchedmove.imdbID
+        (move) => move.imdbID !== whatchedmove.imdbID,
       );
       setWatched(false);
       setMoviesWhatshedList([...moves]);

@@ -1,0 +1,42 @@
+Custom Hooks are all about reuseablity .
+
+
+there ate to parts that we can to use when i need to re-use : 
+|                   |
+|                   |
+pace of ui         pace of logic
+
+for re-use the ui ==> then u need to use the component .
+
+for re-use the logic then u need to ask a quition >>
+
+does the logic that i need to re-use have any hooks? 
+
+not ==> then u need an regular function => which can live outside or inside the function 
+
+yes ==> !!! then u can not extract logic into a regular function 
+
+u need to create Custom hooks .
+----------------------------------------------------
+Custom hooks: allow us to re-use the stateful logic among multiple components 
+(allow us to re-use the non visual logic )
+
+note :: 
+one hook should only have one purpose (one spacific will define thing ) to make it re-useable and portable even across projects
+
+------------------------------------------------------
+1- the Custom hook is realy just an javaScript function 
+so it can resecive or return any data that is relevent to its Custom hook
+
+
+note : the different between the Custom hook and the regular function is :
+Custom hook ==> need to use one or more react hooks
+
+
+2- to make react know this is an Custom hook u need to start the function name with the word  " use "
+
+
+--------------------------------------------------------------
+to reasone to use the Custom hook :
+1- u need to reuse some non visual logic 
+2- u need to divide an huge component into components and Custom hooks

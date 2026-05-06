@@ -55,7 +55,7 @@ while updating refs does not  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 يعني هنستخدم الاتيت مع الفاليو الي لازم تعمل ريريندير للكمبونينت لما تتغير 
 و هنستخدم الريف مع الفاليو الي محتاجين الكمبونينت يفتكرها اوفير تايم بس مش محتاجين يحصل ريريندير للكمبونينت 
 
-2- state is immutable but state are not .
+2- state is immutable but refs are not .
 
 3- state is updated asynchrounsly ==> that mean we can  not use the new value immediately after updating it 
 while the refs are not updated asynchrounsly ==> so we can read a new property after update it just like any ather regular js object 
@@ -85,3 +85,11 @@ note :
 the ref only add to the element after the DOM have been loaded and therefor we can only access it in effect
 
 because effect only runs after the DOM hase been loaded 
+***************************************************************************
+
+how to use the refs to presist(يستمر ) data between the renders without a rerender 
+
+
+note ==> we not allowed to mutate the refs in the render logic for that we need to use I
+
+

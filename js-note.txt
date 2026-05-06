@@ -1,0 +1,1 @@
+we can use the function before its decleration because it was hoisted 
